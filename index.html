@@ -56,6 +56,7 @@
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
   <header class="site-header">
     <a class="brand" href="#topo">
       <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
@@ -87,10 +88,15 @@
     <section class="hero" id="topo" aria-label="Abertura">
       <div class="poster">
         <button class="photo-btn tile-main" type="button" data-photo data-webp="assets/img/14-na-onda-do-beat-032.webp" data-jpg="assets/img/14-na-onda-do-beat-032.jpg">
-          <picture>
-            <source type="image/webp" srcset="assets/img/14-na-onda-do-beat-032-800.webp 800w, assets/img/14-na-onda-do-beat-032-1200.webp 1200w, assets/img/14-na-onda-do-beat-032.webp 1600w" sizes="(max-width: 999px) 100vw, 52vw">
-            <img src="assets/img/14-na-onda-do-beat-032.jpg" srcset="assets/img/14-na-onda-do-beat-032-800.jpg 800w, assets/img/14-na-onda-do-beat-032-1200.jpg 1200w, assets/img/14-na-onda-do-beat-032.jpg 1600w" sizes="(max-width: 999px) 100vw, 52vw" width="1600" height="2400" alt="Três pessoas sorrindo juntas em uma festa noturna na Cabana Corais, em Itacaré" fetchpriority="high" decoding="async" class="pos-face">
-          </picture>
+          <span class="ken">
+            <picture>
+              <source type="image/webp" srcset="assets/img/14-na-onda-do-beat-032-800.webp 800w, assets/img/14-na-onda-do-beat-032-1200.webp 1200w, assets/img/14-na-onda-do-beat-032.webp 1600w" sizes="(max-width: 999px) 100vw, 52vw">
+              <img src="assets/img/14-na-onda-do-beat-032.jpg" srcset="assets/img/14-na-onda-do-beat-032-800.jpg 800w, assets/img/14-na-onda-do-beat-032-1200.jpg 1200w, assets/img/14-na-onda-do-beat-032.jpg 1600w" sizes="(max-width: 999px) 100vw, 52vw" width="1600" height="2400" alt="Três pessoas sorrindo juntas em uma festa noturna na Cabana Corais, em Itacaré" fetchpriority="high" decoding="async" class="pos-face">
+            </picture>
+          </span>
+          <span class="bokeh" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </span>
         </button>
         <div class="hero-copy">
           <div class="copy-panel">
@@ -144,10 +150,23 @@
       </div>
     </section>
 
+    <div class="sea" aria-hidden="true">
+      <svg viewBox="0 0 2880 36" preserveAspectRatio="none">
+        <path d="M0 18 Q90 4 180 18 T360 18 T540 18 T720 18 T900 18 T1080 18 T1260 18 T1440 18 T1620 18 T1800 18 T1980 18 T2160 18 T2340 18 T2520 18 T2700 18 T2880 18" fill="none" stroke="url(#sea-grad)" stroke-width="2.5" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="sea-grad" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff2d95"/>
+            <stop offset="0.5" stop-color="#ff7a2f"/>
+            <stop offset="1" stop-color="#8cf4ff"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <p>Funk pé na areia <span>✦</span> Itacaré <span>✦</span> 22h às 05h <span>✦</span> Cerveja gelada <span>✦</span> Praia da Concha <span>✦</span> Beach Night <span>✦</span>&nbsp;</p>
-        <p>Funk pé na areia <span>✦</span> Itacaré <span>✦</span> 22h às 05h <span>✦</span> Cerveja gelada <span>✦</span> Praia da Concha <span>✦</span> Beach Night <span>✦</span>&nbsp;</p>
+        <p>Funk pé na areia <span>•</span> Praia da Concha <span>•</span> 22h às 05h <span>•</span> Cerveja gelada <span>•</span> Itacaré <span>•</span> Beach Night <span>•</span>&nbsp;</p>
+        <p>Funk pé na areia <span>•</span> Praia da Concha <span>•</span> 22h às 05h <span>•</span> Cerveja gelada <span>•</span> Itacaré <span>•</span> Beach Night <span>•</span>&nbsp;</p>
       </div>
     </div>
 
@@ -158,7 +177,7 @@
           <h2>Funk com o pé na areia</h2>
           <p>A Beach Night é a festa de funk pé na areia da Cabana Corais, na Praia da Concha, em Itacaré. O público é jovem, a pista fica agitada e a noite segue no horário típico das 22h às 05h.</p>
           <p>Cerveja gelada, brisa do mar e música boa. É para quem veio dançar até o amanhecer.</p>
-          <ul class="facts">
+          <ul class="facts" data-stagger>
             <li><strong>22h às 05h</strong><span>horário típico</span></li>
             <li><strong>Pé na areia</strong><span>Praia da Concha</span></li>
             <li><strong>Funk</strong><span>energia lá no alto</span></li>
@@ -181,7 +200,7 @@
           <h2>A vibe da noite</h2>
           <p>Quatro coisas que não faltam quando a Beach Night ocupa a areia.</p>
         </div>
-        <div class="vibe-grid">
+        <div class="vibe-grid" data-stagger>
           <article class="vibe-card reveal">
             <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="#ff6eae" stroke-width="1.7" stroke-linecap="round">
@@ -232,7 +251,7 @@
           <h2>Quem já comandou a noite</h2>
           <p>Nomes que já tocaram na Beach Night. A próxima lista entra quando for divulgada.</p>
         </div>
-        <div class="dj-grid">
+        <div class="dj-grid" data-stagger>
           <article class="dj-card reveal">
             <div class="mono" aria-hidden="true">SL</div>
             <p class="badge">Queridinha da casa</p>
@@ -256,7 +275,7 @@
           </article>
         </div>
         <h3 class="subhead">Edições que já passaram</h3>
-        <ol class="editions">
+        <ol class="editions" data-stagger>
           <li>
             <time datetime="2026-05-08">8 de maio de 2026</time>
             <p>DJ Marcos de Palmira, DJ Sara Lemes e DJ Betinho. O antecipado saiu a R$ 25.</p>
@@ -304,7 +323,7 @@
           <h2>A galera na noite</h2>
           <p>Registros de noites na Cabana Corais, na Praia da Concha. Toque para ampliar.</p>
         </div>
-        <div class="gallery reveal">
+        <div class="gallery reveal" data-stagger>
           <button class="photo-btn" type="button" data-photo data-webp="assets/img/05-reveillon-2024-2025-006.webp" data-jpg="assets/img/05-reveillon-2024-2025-006.jpg">
             <picture>
               <source type="image/webp" srcset="assets/img/05-reveillon-2024-2025-006.webp">
@@ -388,7 +407,7 @@
           <p class="eyebrow">07 — Ingressos</p>
           <h2>Perguntas de quem vai</h2>
         </div>
-        <div class="faq reveal">
+        <div class="faq reveal" data-stagger>
           <details class="acc">
             <summary>Onde compro o ingresso? <span class="chev" aria-hidden="true"></span></summary>
             <div class="acc-body">
