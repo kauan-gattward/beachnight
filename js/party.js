@@ -79,12 +79,11 @@
     });
   });
 
-  gsap.utils.toArray(".mosaic .photo-btn").forEach(function (shot, i) {
+  gsap.utils.toArray(".mosaic .photo-btn").forEach(function (shot) {
     gsap.from(shot, {
-      clipPath: "inset(18% 18% 18% 18%)",
-      scale: 0.82,
+      scale: 0.92,
       ease: "none",
-      scrollTrigger: { trigger: shot, start: "top 96%", end: "top 60%", scrub: 0.4 }
+      scrollTrigger: { trigger: shot, start: "top 98%", end: "top 70%", scrub: 0.4 }
     });
   });
 
