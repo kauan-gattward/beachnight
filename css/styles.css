@@ -534,8 +534,8 @@ body.nav-open { overflow: hidden; }
 }
 .mosaic .photo-btn { height: 100%; min-height: 0; border-radius: 0; }
 .mosaic .photo-btn img { position: absolute; inset: 0; }
-.mosaic .tall { grid-row: span 2; }
-.mosaic .wide { grid-column: span 2; }
+.mosaic .tall,
+.mosaic .wide { grid-row: auto; grid-column: auto; }
 
 .spot { display: grid; }
 .spot-photo { position: relative; min-height: 52vh; }
