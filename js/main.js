@@ -268,7 +268,10 @@ const SITE = {
     });
 
     dialog.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft") {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeLightbox();
+      } else if (event.key === "ArrowLeft") {
         event.preventDefault();
         go(index - 1);
       } else if (event.key === "ArrowRight") {
@@ -276,6 +279,17 @@ const SITE = {
         go(index + 1);
       }
     });
+
+    let touchX = 0;
+    dialog.addEventListener("touchstart", (event) => {
+      touchX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    dialog.addEventListener("touchend", (event) => {
+      const dx = event.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) < 40) return;
+      if (dx < 0) go(index + 1);
+      else go(index - 1);
+    }, { passive: true });
 
     dialog.addEventListener("close", () => {
       image.removeAttribute("src");

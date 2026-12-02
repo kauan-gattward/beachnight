@@ -33,7 +33,7 @@ html { overflow-x: clip; }
   transform-origin: bottom;
 }
 
-.h-pin { position: relative; }
+.h-pin { position: relative; overflow: hidden; }
 .kinetic {
   display: grid;
   gap: 0;
@@ -96,7 +96,7 @@ html { overflow-x: clip; }
   border-radius: 2px;
 }
 
-@media (min-width: 800px) {
+@media (min-width: 1000px) {
   .h-pin .film {
     display: flex;
     width: max-content;
@@ -120,8 +120,7 @@ html { overflow-x: clip; }
   .eq i:nth-child(4) { animation-delay: calc(var(--beat) * -0.25); }
   .eq i:nth-child(5) { animation-delay: calc(var(--beat) * -1.25); }
   .hero h1 .grad { animation: neon 2.8s ease-in-out infinite, glitch calc(var(--beat) * 8) steps(2, end) infinite; }
-  .btn-primary { animation: beat calc(var(--beat) * 2) ease-in-out infinite; }
-  .k-word:nth-child(1) { animation: shake calc(var(--beat) * 4) linear infinite; }
+  .btn-primary::before { animation: glow 2.4s ease-in-out infinite, beat calc(var(--beat) * 2) ease-in-out infinite; }
 }
 
 @keyframes eq {
