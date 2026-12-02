@@ -1,0 +1,160 @@
+/* Camada de festa: batida, scroll e interação. 130 BPM ≈ 0,46s. */
+:root { --beat: 0.462s; }
+html { overflow-x: clip; }
+
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 280px;
+  height: 280px;
+  margin: -140px 0 0 -140px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 45, 149, 0.28), rgba(140, 244, 255, 0.08) 42%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 28px;
+  margin: 0 0 0.7rem;
+}
+.eq i {
+  display: block;
+  width: 5px;
+  height: 30%;
+  border-radius: 3px;
+  background: linear-gradient(to top, var(--magenta), var(--cyan));
+  transform-origin: bottom;
+}
+
+.h-pin { position: relative; }
+.kinetic {
+  display: grid;
+  gap: 0;
+  padding: 8vh 0;
+  overflow: hidden;
+}
+.k-word {
+  margin: 0;
+  padding: 0.15em 0.2em;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3.4rem, 16vw, 9rem);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.k-word:nth-child(odd) { color: var(--pink); }
+.k-word:nth-child(even) { color: transparent; -webkit-text-stroke: 2px var(--cyan); }
+
+.glitch { position: relative; }
+.people .dj-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+.dj-card {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 45, 149, 0.45), transparent 46%),
+    radial-gradient(circle at 70% 80%, rgba(140, 244, 255, 0.28), transparent 42%),
+    #120814;
+}
+.dj-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dj-card .dj-avatar {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  width: 140px;
+  height: 140px;
+  max-width: 140px;
+  margin: 18% auto 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff2d95;
+  box-shadow: 0 0 0 5px rgba(140, 244, 255, 0.55), 0 0 22px #ff2d95;
+}
+
+.confetti {
+  position: fixed;
+  z-index: 95;
+  width: 8px;
+  height: 12px;
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+@media (min-width: 800px) {
+  .h-pin .film {
+    display: flex;
+    width: max-content;
+    grid-template-columns: none;
+    overflow: visible;
+    gap: 10px;
+    padding-inline: 4vw;
+  }
+  .h-pin .film .photo-btn {
+    width: 42vw;
+    height: 76vh;
+    aspect-ratio: auto;
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eq i { animation: eq calc(var(--beat) * 2) ease-in-out infinite; }
+  .eq i:nth-child(2) { animation-delay: calc(var(--beat) * -0.5); }
+  .eq i:nth-child(3) { animation-delay: calc(var(--beat) * -1); }
+  .eq i:nth-child(4) { animation-delay: calc(var(--beat) * -0.25); }
+  .eq i:nth-child(5) { animation-delay: calc(var(--beat) * -1.25); }
+  .hero h1 .grad { animation: neon 2.8s ease-in-out infinite, glitch calc(var(--beat) * 8) steps(2, end) infinite; }
+  .btn-primary { animation: beat calc(var(--beat) * 2) ease-in-out infinite; }
+  .k-word:nth-child(1) { animation: shake calc(var(--beat) * 4) linear infinite; }
+}
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.35); }
+  20% { transform: scaleY(1); }
+  45% { transform: scaleY(0.45); }
+  60% { transform: scaleY(0.9); }
+}
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.07); }
+  24% { transform: scale(1); }
+  48% { transform: scale(1.035); }
+}
+@keyframes glitch {
+  0%, 86%, 100% { transform: none; filter: none; }
+  88% { transform: translateX(-2px) skewX(-4deg); }
+  92% { transform: translateX(3px); filter: hue-rotate(40deg); }
+  96% { transform: translateX(-1px); }
+}
+@keyframes shake {
+  0%, 90%, 100% { transform: translateX(0); }
+  92% { transform: translateX(-4px); }
+  94% { transform: translateX(4px); }
+  96% { transform: translateX(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow { display: none; }
+  .h-pin { height: auto; }
+  .h-pin .film {
+    display: grid;
+    width: auto;
+    overflow-x: auto;
+  }
+}

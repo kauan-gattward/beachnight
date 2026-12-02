@@ -29,6 +29,7 @@
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/14-na-onda-do-beat-032-800.webp 800w, assets/img/14-na-onda-do-beat-032-1200.webp 1200w, assets/img/14-na-onda-do-beat-032.webp 1600w" imagesizes="100vw">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/party.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,6 +56,7 @@
   </script>
 </head>
 <body>
+  <div class="cursor-glow" aria-hidden="true"></div>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
   <header class="site-header">
@@ -102,6 +104,7 @@
               <span class="grad">Night</span>
               <span class="place">Itacaré</span>
             </h1>
+            <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
             <p class="lede">Funk pé na areia · 22h às 05h</p>
             <div class="cta-row">
               <a class="btn btn-primary" data-ticket href="https://coraiseventos.com" target="_blank" rel="noopener noreferrer">Garantir ingresso<span class="sr-only"> (abre em uma nova aba)</span></a>
@@ -113,6 +116,7 @@
       </div>
     </section>
 
+    <div class="h-pin">
     <div class="film" role="group" aria-label="Mais fotos da noite">
       <button class="photo-btn" type="button" data-photo data-webp="assets/img/11-pagadin-zalela-103.webp" data-jpg="assets/img/11-pagadin-zalela-103.jpg">
         <picture>
@@ -150,6 +154,7 @@
         <span class="cap">A noite</span>
       </button>
     </div>
+    </div>
 
     <div class="sea" aria-hidden="true">
       <svg viewBox="0 0 2880 36" preserveAspectRatio="none">
@@ -170,6 +175,12 @@
         <p>Funk pé na areia <span>•</span> Praia da Concha <span>•</span> 22h às 05h <span>•</span> Cabana Corais <span>•</span> Itacaré <span>•</span></p>
       </div>
     </div>
+
+    <section class="kinetic" aria-hidden="true">
+      <p class="k-word">Funk</p>
+      <p class="k-word">Pé na areia</p>
+      <p class="k-word">Beach Night</p>
+    </section>
 
     <section id="vibe" class="panels" data-stagger aria-label="A vibe">
       <button class="photo-btn vibe-card panel" type="button" data-photo data-webp="assets/img/02-rolezinho-2-002.webp" data-jpg="assets/img/02-rolezinho-2-002.jpg">
@@ -197,42 +208,23 @@
 
     <section id="djs" class="band" aria-labelledby="djs-title">
       <h2 id="djs-title" class="band-label">DJs</h2>
+      <!-- Troque só o arquivo: assets/img/djs/sara-lemes.jpg (e os outros três). -->
       <div class="people" data-stagger>
-        <article class="dj-card">
-          <button class="photo-btn" type="button" data-photo data-webp="assets/img/11-pagadin-zalela-156.webp" data-jpg="assets/img/11-pagadin-zalela-156.jpg">
-            <picture>
-              <source type="image/webp" srcset="assets/img/11-pagadin-zalela-156-800.webp 800w, assets/img/11-pagadin-zalela-156.webp 1600w" sizes="(max-width: 899px) 50vw, 25vw">
-              <img src="assets/img/11-pagadin-zalela-156.jpg" srcset="assets/img/11-pagadin-zalela-156-800.jpg 800w, assets/img/11-pagadin-zalela-156.jpg 1600w" sizes="(max-width: 899px) 50vw, 25vw" width="1600" height="2400" alt="Mulher de cabelos cacheados sorrindo em uma festa noturna" loading="lazy" decoding="async" class="pos-face">
-            </picture>
-            <span class="cap"><em>Queridinha da casa</em><strong>DJ Sara Lemes</strong></span>
-          </button>
+        <article class="dj-card dj-card-avatar">
+          <img class="dj-avatar" src="assets/img/djs/sara-lemes.jpg" width="240" height="240" alt="DJ Sara Lemes, de óculos escuros e lenço branco" loading="lazy" decoding="async">
+          <span class="cap"><em>Queridinha da casa</em><strong>DJ Sara Lemes</strong></span>
         </article>
         <article class="dj-card">
-          <button class="photo-btn" type="button" data-photo data-webp="assets/img/16-2-anos-pagodin-099.webp" data-jpg="assets/img/16-2-anos-pagodin-099.jpg">
-            <picture>
-              <source type="image/webp" srcset="assets/img/16-2-anos-pagodin-099-800.webp 800w, assets/img/16-2-anos-pagodin-099.webp 1600w" sizes="(max-width: 899px) 50vw, 25vw">
-              <img src="assets/img/16-2-anos-pagodin-099.jpg" srcset="assets/img/16-2-anos-pagodin-099-800.jpg 800w, assets/img/16-2-anos-pagodin-099.jpg 1600w" sizes="(max-width: 899px) 50vw, 25vw" width="1600" height="1066" alt="Público reunido à noite sob luzes quentes na Cabana Corais" loading="lazy" decoding="async">
-            </picture>
-            <span class="cap"><em>8 mai 2026</em><strong>DJ Marcos de Palmira</strong></span>
-          </button>
+          <img class="dj-photo" src="assets/img/djs/marcos-de-palmira.jpg" width="800" height="1066" alt="DJ Marcos de Palmira" loading="lazy" decoding="async">
+          <span class="cap"><em>8 mai 2026</em><strong>DJ Marcos de Palmira</strong></span>
         </article>
         <article class="dj-card">
-          <button class="photo-btn" type="button" data-photo data-webp="assets/img/14-na-onda-do-beat-058.webp" data-jpg="assets/img/14-na-onda-do-beat-058.jpg">
-            <picture>
-              <source type="image/webp" srcset="assets/img/14-na-onda-do-beat-058-800.webp 800w, assets/img/14-na-onda-do-beat-058.webp 1600w" sizes="(max-width: 899px) 50vw, 25vw">
-              <img src="assets/img/14-na-onda-do-beat-058.jpg" srcset="assets/img/14-na-onda-do-beat-058-800.jpg 800w, assets/img/14-na-onda-do-beat-058.jpg 1600w" sizes="(max-width: 899px) 50vw, 25vw" width="1600" height="1066" alt="Seis amigas posando juntas com drinks em uma festa noturna" loading="lazy" decoding="async">
-            </picture>
-            <span class="cap"><em>8 mai 2026</em><strong>DJ Betinho</strong></span>
-          </button>
+          <img class="dj-photo" src="assets/img/djs/betinho.jpg" width="800" height="1066" alt="DJ Betinho" loading="lazy" decoding="async">
+          <span class="cap"><em>8 mai 2026</em><strong>DJ Betinho</strong></span>
         </article>
         <article class="dj-card">
-          <button class="photo-btn" type="button" data-photo data-webp="assets/img/05-reveillon-2024-2025-011.webp" data-jpg="assets/img/05-reveillon-2024-2025-011.jpg">
-            <picture>
-              <source type="image/webp" srcset="assets/img/05-reveillon-2024-2025-011.webp">
-              <img src="assets/img/05-reveillon-2024-2025-011.jpg" width="924" height="1384" alt="Casal sorrindo em uma festa com luzes roxas e azuis" loading="lazy" decoding="async">
-            </picture>
-            <span class="cap"><em>Hexa · 5 jun 2026</em><strong>Zalela</strong></span>
-          </button>
+          <img class="dj-photo" src="assets/img/djs/zalela.jpg" width="800" height="1066" alt="Zalela" loading="lazy" decoding="async">
+          <span class="cap"><em>Hexa · 5 jun 2026</em><strong>Zalela</strong></span>
         </article>
       </div>
     </section>
@@ -440,6 +432,10 @@
       <button class="lb-btn" type="button" data-lightbox-next>Próxima</button>
     </div>
   </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/party.js"></script>
 </body>
 </html>
